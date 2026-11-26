@@ -1,0 +1,474 @@
+/* Estilos generales sencillos y limpios */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-image: url("img/fondo.png");
+  background-size: cover;        /* Ajusta la imagen a toda la pantalla */
+  background-position: center;   /* La centra */
+  background-attachment: fixed;  /* Deja el fondo fijo al hacer scroll */
+  color: #1f2937;
+  line-height: 1.4;
+}
+
+/* Encabezado */
+.encabezado {
+  background-color: #205526;
+  color: #ffffff;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-subestacion {
+  width: 140px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.encabezado h1 {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.encabezado p {
+  font-size: 0.92rem;
+  color: #dbeafe;
+}
+
+/* Contenedor principal */
+.contenedor {
+  max-width: 1140px;
+  margin: 20px auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.panel h2 {
+  font-size: 1.08rem;
+  color: #1e3a8a;
+  margin-bottom: 6px;
+}
+
+.subtexto {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+/* Controles */
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.grupo-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+select, button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  border: 1px solid #cbd5e1;
+}
+
+button {
+  cursor: pointer;
+  font-weight: bold;
+  transition: opacity 0.2s;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primario {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+.btn-advertencia {
+  background-color: #f59e0b;
+  color: #ffffff;
+  border-color: #d97706;
+}
+
+.btn-secundario {
+  background-color: #e5e7eb;
+  color: #1f2937;
+}
+
+/* Panel de métricas */
+.metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.tarjeta-metrica {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-left: 5px solid #2563eb;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.tarjeta-metrica .etiqueta {
+  display: block;
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.tarjeta-metrica strong {
+  font-size: 1.35rem;
+  color: #111827;
+}
+
+/* Estado y leyenda */
+.barra-estado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+#mensajePaso {
+  font-weight: bold;
+  color: #1e40af;
+  font-size: 0.92rem;
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+}
+
+.color-box {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-right: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* ===================================================================== */
+/* INICIO: ESTILOS DEL MAPA UNIFILAR DE SUBESTACIÓN CON GIFS ANIMADOS    */
+/* ===================================================================== */
+.encabezado-subestacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.leyenda-leds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: #4b5563;
+  padding-top: 4px;
+}
+
+.led {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.led-critico { background-color: #dc2626; box-shadow: 0 0 6px #dc2626; }
+.led-alerta  { background-color: #d97706; box-shadow: 0 0 5px #f59e0b; }
+.led-leve    { background-color: #2563eb; }
+.led-ok      { background-color: #16a34a; }
+
+.mapa-subestacion {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 10px;
+  background-color: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+/* Barra colectora horizontal que conecta los 5 equipos */
+.mapa-subestacion::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  right: 24px;
+  height: 4px;
+  background-color: #64748b;
+  z-index: 0;
+}
+
+.zona-equipo {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 185px;
+  background-color: #ffffff;
+  border: 2px solid #94a3b8;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
+}
+
+.zona-equipo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+  font-weight: bold;
+}
+
+.zona-gif {
+  width: 100%;
+  max-width: 156px;
+  height: 92px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+
+.zona-nombre {
+  font-size: 0.86rem;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.zona-lectura {
+  font-size: 0.76rem;
+  color: #374151;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 4px;
+  padding: 3px 6px;
+  margin-bottom: 4px;
+}
+
+.zona-contador {
+  font-size: 0.73rem;
+  font-weight: bold;
+}
+
+.estado-critico {
+  background-color: #fef2f2;
+  border-color: #dc2626;
+}
+.estado-critico .zona-contador { color: #b91c1c; }
+
+.estado-alerta {
+  background-color: #fffbeb;
+  border-color: #d97706;
+}
+.estado-alerta .zona-contador { color: #b45309; }
+
+.estado-leve {
+  background-color: #eff6ff;
+  border-color: #3b82f6;
+}
+.estado-leve .zona-contador { color: #1d4ed8; }
+
+.estado-ok {
+  background-color: #f0fdf4;
+  border-color: #16a34a;
+}
+.estado-ok .zona-contador { color: #15803d; }
+
+.zona-activa {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 3px #facc15, 0 6px 12px rgba(0, 0, 0, 0.12);
+}
+/* FIN: ESTILOS DEL MAPA UNIFILAR */
+
+/* Colores de estado de nodos y tarjetas */
+.normal      { background-color: #e2e8f0; border-color: #94a3b8; }
+.comparando  { background-color: #fef08a !important; border-color: #ca8a04 !important; }
+.intercambio { background-color: #fecaca !important; border-color: #dc2626 !important; }
+.ordenado    { background-color: #bbf7d0 !important; border-color: #16a34a !important; }
+
+/* Vista de Árbol Binario por niveles */
+.vista-arbol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.nivel-arbol {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+
+.nodo-arbol {
+  width: 96px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 2px solid #94a3b8;
+  background-color: #f8fafc;
+  text-align: center;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.nodo-arbol.comparando,
+.nodo-arbol.intercambio {
+  transform: scale(1.06);
+}
+
+.nodo-arbol img {
+  width: 28px;
+  height: 28px;
+  display: block;
+  margin: 0 auto 3px;
+}
+
+.nodo-valor {
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+
+.nodo-id {
+  font-size: 0.72rem;
+  color: #475569;
+}
+
+/* Vista de Arreglo con barras */
+.vista-arreglo {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-height: 190px;
+  padding: 12px 6px 4px;
+  overflow-x: auto;
+}
+
+.barra-item {
+  flex: 1;
+  min-width: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.barra-icono {
+  width: 24px;
+  height: 24px;
+}
+
+.barra-grafica {
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  border: 2px solid #94a3b8;
+  background-color: #cbd5e1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  transition: height 0.25s, background-color 0.2s;
+}
+
+.barra-etiqueta {
+  font-size: 0.74rem;
+  color: #4b5563;
+  text-align: center;
+}
+
+/* Tabla de despacho */
+.tabla-despacho {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.tabla-despacho th,
+.tabla-despacho td {
+  border: 1px solid #d1d5db;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.tabla-despacho th {
+  background-color: #eff6ff;
+  color: #1e3a8a;
+}
+
+.icono-tabla {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}
+
+.badge-severidad {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 0.82rem;
+}
+
+.sev-alta  { background-color: #fee2e2; color: #b91c1c; }
+.sev-media { background-color: #fef3c7; color: #b45309; }
+.sev-baja  { background-color: #dcfce7; color: #15803d; }
+
+.texto-vacio {
+  text-align: center !important;
+  color: #6b7280;
+  padding: 16px !important;
+}
+
+.pie {
+  text-align: center;
+  padding: 16px;
+  font-size: 0.82rem;
+  color: #6b7280;
+}

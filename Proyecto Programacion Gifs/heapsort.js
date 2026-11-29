@@ -258,13 +258,21 @@ function dibujarVista(estados = {}, limiteHeap = arreglo.length) {
 
     const alturaPx = Math.max(28, Math.round(item.severidad * 1.45));
 
+    const etiquetaEquipo = item.equipo.split(" ")[0]
+      .replace("Transformador", "TRAFO")
+      .replace("Alimentador", "ALIM.")
+      .replace("Circuito", "CIRC.")
+      .replace("Medidor", "MED.")
+      .replace("Generador", "GEN.")
+      .replace("Seccionador", "SECC.");
+
     contenedorBarra.innerHTML = `
       <img src="${item.icono}" alt="${item.equipo}" class="barra-icono">
       <div class="barra-grafica ${claseEstado}" style="height: ${alturaPx}px;">
         ${item.severidad}
       </div>
-      <div class="barra-etiqueta">
-        <strong>${item.id}</strong><br>${item.equipo.split(" ")[0]}
+      <div class="barra-etiqueta" title="${item.equipo}">
+        <strong>${item.id}</strong><br>${etiquetaEquipo}
       </div>
     `;
     vistaArreglo.appendChild(contenedorBarra);

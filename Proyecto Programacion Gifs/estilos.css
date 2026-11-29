@@ -602,7 +602,8 @@ input[type="range"] {
 
 .barra-item {
   flex: 1;
-  min-width: 34px;
+  min-width: 44px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -631,10 +632,14 @@ input[type="range"] {
 }
 
 .barra-etiqueta {
+  width: 100%;
   font-family: "Consolas", "Courier New", monospace;
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   color: #94a3b8;
   text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Tabla de despacho */

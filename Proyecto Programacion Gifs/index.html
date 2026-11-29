@@ -3,17 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Heap Sort - Gestión de Alarmas en Subestación Eléctrica</title>
+  <title>HMI SCADA - Subestación 115/23 kV | Despacho Heap Sort</title>
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
   <!-- Encabezado con imagen de subestación -->
   <header class="encabezado">
-    <img src="img/subestacion.png" alt="Subestación Eléctrica" class="logo-subestacion">
-    <div>
-      <h1>Sistema SCADA: Despacho de Alarmas con Heap Sort</h1>
-      <p>Gestión de colas de prioridad en una subestación eléctrica (Red Inteligente)</p>
+    <div class="encabezado-izq">
+      <img src="img/subestacion.png" alt="Subestación Eléctrica" class="logo-subestacion">
+      <div>
+        <span class="tag-sistema">CONSOLA HMI-04 // RED INTELIGENTE</span>
+        <h1>SCADA: Despacho Prioritario de Alarmas (Heap Sort)</h1>
+        <p>Subestación Eléctrica 115/23 kV — Gestión en Tiempo Real de Colas de Prioridad</p>
+      </div>
+    </div>
+    <div class="telemetria-header">
+      <div class="estado-red"><span class="pulso-online"></span> TELEMETRÍA EN LÍNEA</div>
+      <div class="datos-bus">BUS: 115.0 kV &nbsp;|&nbsp; FREC: 60.00 Hz &nbsp;|&nbsp; PROT: IEC-61850</div>
     </div>
   </header>
 
@@ -22,56 +29,59 @@
     <!-- Panel de controles -->
     <section class="panel controles">
       <div class="grupo-control">
-        <label for="selectEscenario"><strong>Escenario de prueba:</strong></label>
+        <label for="selectEscenario">SIMULACIÓN DE FALLA:</label>
         <select id="selectEscenario">
           <option value="normal">Operación Normal (8 eventos)</option>
           <option value="tormenta" selected>Tormenta / Falla en Cascada (10 eventos)</option>
           <option value="estres">Emergencia / Estrés de Red (15 eventos)</option>
         </select>
-        <button id="btnCargar" class="btn-secundario">Cargar Datos</button>
+        <button id="btnCargar" class="btn-secundario">Cargar Datos del Problema</button>
       </div>
 
       <div class="grupo-control">
-        <button id="btnEjecutar" class="btn-primario">Ejecutar Ordenamiento</button>
-        <button id="btnPausar" class="btn-advertencia" disabled>Pausar</button>
-        <button id="btnReiniciar" class="btn-secundario">Reiniciar</button>
+        <button id="btnEjecutar" class="btn-primario">▶ Ejecutar Ordenamiento</button>
+        <button id="btnPausar" class="btn-advertencia" disabled>❚❚ Pausar</button>
+        <button id="btnReiniciar" class="btn-secundario">↺ Reiniciar</button>
       </div>
 
-      <div class="grupo-control">
-        <label for="rangoVelocidad">Velocidad:</label>
+      <div class="grupo-control control-velocidad">
+        <label for="rangoVelocidad">MUESTREO:</label>
         <input type="range" id="rangoVelocidad" min="100" max="1500" step="50" value="600">
-        <span id="textoVelocidad">600 ms</span>
+        <span id="textoVelocidad" class="display-velocidad">600 ms</span>
       </div>
     </section>
 
     <!-- Panel de métricas en pantalla -->
     <section class="metricas">
       <div class="tarjeta-metrica">
-        <span class="etiqueta">Comparaciones</span>
+        <span class="etiqueta">COMPARACIONES [COMP_OPS]</span>
         <strong id="metComparaciones">0</strong>
       </div>
       <div class="tarjeta-metrica">
-        <span class="etiqueta">Intercambios (Swaps)</span>
+        <span class="etiqueta">INTERCAMBIOS [HEAP_SWAPS]</span>
         <strong id="metSwaps">0</strong>
       </div>
-      <div class="tarjeta-metrica">
-        <span class="etiqueta">Tiempo de Ejecución</span>
+      <div class="tarjeta-metrica metrica-cian">
+        <span class="etiqueta">LATENCIA CPU [EXEC_TIME]</span>
         <strong id="metTiempo">0.00000 ms</strong>
       </div>
       <div class="tarjeta-metrica">
-        <span class="etiqueta">Eventos Cargados</span>
+        <span class="etiqueta">BUFFER DE ALARMAS [N]</span>
         <strong id="metEventos">0</strong>
       </div>
     </section>
 
     <!-- Barra de estado y leyenda de colores -->
     <section class="panel barra-estado">
-      <div id="mensajePaso">Presiona "Ejecutar Ordenamiento" para iniciar la simulación de Heap Sort.</div>
+      <div class="consola-log">
+        <span class="prompt-scada">SYS&gt;</span>
+        <div id="mensajePaso">Presiona "Ejecutar Ordenamiento" para iniciar la simulación de Heap Sort.</div>
+      </div>
       <div class="leyenda">
-        <span><i class="color-box normal"></i> Pendiente</span>
-        <span><i class="color-box comparando"></i> Comparando</span>
-        <span><i class="color-box intercambio"></i> Intercambio (Swap)</span>
-        <span><i class="color-box ordenado"></i> Ordenado / Despachado</span>
+        <span><i class="color-box normal"></i> En Cola</span>
+        <span><i class="color-box comparando"></i> Evaluando</span>
+        <span><i class="color-box intercambio"></i> Reestructurando (Swap)</span>
+        <span><i class="color-box ordenado"></i> Despachado</span>
       </div>
     </section>
 
@@ -82,52 +92,55 @@
     <section class="panel" id="panelSubestacion">
       <div class="encabezado-subestacion">
         <div>
-          <h2>Mapa Unifilar de la Subestación Eléctrica (Sensores en Tiempo Real)</h2>
-          <p class="subtexto">Cada equipo muestra su animación en estado de falla y cambia automáticamente a operación normal cuando Heap Sort despacha sus alarmas.</p>
+          <h2>DIAGRAMA UNIFILAR DE SUBESTACIÓN — SENSORES Y PROTECCIONES</h2>
+          <p class="subtexto">Monitoreo de bahías en tiempo real. Cada equipo cambia automáticamente de estado de falla a operación normal al despacharse su alarma.</p>
         </div>
         <div class="leyenda-leds">
-          <span><i class="led led-critico"></i> Crítico (&ge;80)</span>
-          <span><i class="led led-alerta"></i> Alerta (50-79)</span>
-          <span><i class="led led-leve"></i> Leve (&lt;50)</span>
-          <span><i class="led led-ok"></i> Normal / Atendido</span>
+          <span><i class="led led-critico"></i> CRÍTICO (&ge;80)</span>
+          <span><i class="led led-alerta"></i> ALERTA (50-79)</span>
+          <span><i class="led led-leve"></i> LEVE (&lt;50)</span>
+          <span><i class="led led-ok"></i> NOMINAL / ATENDIDO</span>
         </div>
       </div>
       <div id="vistaSubestacion" class="mapa-subestacion"></div>
     </section>
     <!-- FIN: MAPA DE SUBESTACIÓN -->
 
-    <!-- Visualización 1: Árbol Binario (Max-Heap) -->
-    <section class="panel">
-      <h2>1. Estructura Max-Heap (Árbol Binario por Niveles)</h2>
-      <p class="subtexto">El evento con mayor severidad siempre sube a la raíz (índice 0) para ser atendido primero.</p>
-      <div id="vistaArbol" class="vista-arbol"></div>
-    </section>
+    <div class="grid-visualizacion">
+      <!-- Visualización 1: Árbol Binario (Max-Heap) -->
+      <section class="panel">
+        <h2>1. COLA DE PRIORIDAD MAX-HEAP (ÁRBOL DE JERARQUÍA)</h2>
+        <p class="subtexto">La falla de mayor criticidad escala automáticamente al nodo raíz (índice 0) para despacho inmediato.</p>
+        <div id="vistaArbol" class="vista-arbol"></div>
+      </section>
 
-    <!-- Visualización 2: Arreglo en memoria con íconos y barras -->
-    <section class="panel">
-      <h2>2. Arreglo de Eventos en Memoria</h2>
-      <div id="vistaArreglo" class="vista-arreglo"></div>
-    </section>
+      <!-- Visualización 2: Arreglo en memoria con íconos y barras -->
+      <section class="panel">
+        <h2>2. REGISTRO DE TELEMETRÍA EN MEMORIA (BUFFER LINEAL)</h2>
+        <p class="subtexto">Distribución de severidad en memoria física del controlador durante el ciclo Heapify.</p>
+        <div id="vistaArreglo" class="vista-arreglo"></div>
+      </section>
+    </div>
 
     <!-- Visualización 3: Cola de despacho prioritario -->
     <section class="panel">
-      <h2>3. Orden de Atención / Despacho en Subestación</h2>
-      <p class="subtexto">Conforme Heap Sort extrae la raíz del Max-Heap, las alarmas se despachan de mayor a menor criticidad.</p>
+      <h2>3. REGISTRO SECUENCIAL DE EVENTOS Y DESPACHO (SOE LOG)</h2>
+      <p class="subtexto">Bitácora de atención ordenada de mayor a menor severidad tras la extracción de la raíz del Max-Heap.</p>
       <table class="tabla-despacho">
         <thead>
           <tr>
-            <th>Prioridad</th>
-            <th>Tipo</th>
-            <th>ID</th>
-            <th>Alarma / Evento</th>
-            <th>Equipo</th>
-            <th>Medición</th>
-            <th>Severidad</th>
+            <th>Orden</th>
+            <th>Sensor</th>
+            <th>Código</th>
+            <th>Descripción de Alarma / Falla</th>
+            <th>Bahía / Equipo</th>
+            <th>Telemetría</th>
+            <th>Índice Severidad</th>
           </tr>
         </thead>
         <tbody id="tablaDespachoBody">
           <tr>
-            <td colspan="7" class="texto-vacio">Ejecuta el algoritmo para ver el despacho en orden de prioridad.</td>
+            <td colspan="7" class="texto-vacio">[ESPERANDO EJECUCIÓN] — Sin eventos despachados en la bitácora.</td>
           </tr>
         </tbody>
       </table>
@@ -136,7 +149,8 @@
   </main>
 
   <footer class="pie">
-    Proyecto Final — Algoritmo Heap Sort aplicado a Ingeniería en Energía
+    <span>TERMINAL SCADA HMI-04 • SUBESTACIÓN ELÉCTRICA 115 kV</span>
+    <span>MÓDULO DE DESPACHO HEAP SORT • INGENIERÍA EN ENERGÍA — CUT</span>
   </footer>
 
   <script src="heapsort.js"></script>

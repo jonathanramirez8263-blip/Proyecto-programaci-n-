@@ -1,8 +1,4 @@
-// =========================================================================
 // 1. CONJUNTOS DE DATOS DEL SECTOR ENERGÉTICO (SUBESTACIÓN ELÉCTRICA)
-// Cada zona tiene un GIF animado de falla (antes) y un GIF normal (después).
-// Si haces tus propios GIFs, solo reemplaza los archivos en la carpeta img/.
-// =========================================================================
 
 const ZONAS_SUBESTACION = [
   { id: "barra",         nombre: "Barra 115 kV",            gifFalla: "img/barra_falla.gif",   gifOk: "img/barra_ok.gif" },
@@ -30,9 +26,7 @@ const EVENTOS_BASE = [
   { id: "EV-15", evento: "Mantenimiento preventivo programado",  equipo: "Seccionador S4",   medicion: "Aviso rutina",    severidad: 21, icono: "img/medidor.png",       zona: "medidor" }
 ];
 
-// =========================================================================
 // 2. VARIABLES DE ESTADO Y REFERENCIAS AL HTML
-// =========================================================================
 
 let arreglo = [];           // Arreglo de trabajo que ordena Heap Sort
 let despachados = [];       // Cola de salida (del evento más crítico al menor)
@@ -64,9 +58,7 @@ const vistaArbol        = document.getElementById("vistaArbol");
 const vistaArreglo      = document.getElementById("vistaArreglo");
 const tablaDespachoBody = document.getElementById("tablaDespachoBody");
 
-// =========================================================================
 // 3. FUNCIONES AUXILIARES (CARGA, PAUSA Y DIBUJO EN PANTALLA)
-// =========================================================================
 
 // Crea las 5 tarjetas de la subestación una sola vez para que los GIFs
 // nunca se reinicien ni parpadeen mientras corre Heap Sort.
@@ -309,9 +301,7 @@ function dibujarTablaDespacho() {
   });
 }
 
-// =========================================================================
 // 4. MEDICIÓN DE TIEMPO REAL DEL ALGORITMO (PROMEDIO DE 50,000 CORRIDAS)
-// =========================================================================
 
 function medirTiempoRealHeapSort(datosOriginales) {
   const n = datosOriginales.length;

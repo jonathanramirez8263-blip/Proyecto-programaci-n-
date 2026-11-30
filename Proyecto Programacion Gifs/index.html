@@ -91,14 +91,14 @@
     <section class="panel" id="panelSubestacion">
       <div class="encabezado-subestacion">
         <div>
-          <h2>DIAGRAMA UNIFILAR DE SUBESTACIÓN / SENSORES Y PROTECCIONES</h2>
+          <h2>DIAGRAMA DE LA SUBESTACIÓN / SENSORES Y PROTECCIONES</h2>
           <p class="subtexto">Monitoreo de bahías en tiempo real. Cada equipo cambia automáticamente de estado de falla a operación normal al analizar su alarma.</p>
         </div>
         <div class="leyenda-leds">
           <span><i class="led led-critico"></i> CRÍTICO (&ge;80)</span>
           <span><i class="led led-alerta"></i> ALERTA (50-79)</span>
           <span><i class="led led-leve"></i> LEVE (&lt;50)</span>
-          <span><i class="led led-ok"></i>ATENDIDO</span>
+          <span><i class="led led-ok"></i>NORMAL</span>
         </div>
       </div>
       <div id="vistaSubestacion" class="mapa-subestacion"></div>
@@ -123,7 +123,7 @@
 
     <!-- Visualización 3: Cola de despacho prioritario -->
     <section class="panel">
-      <h2>3. REGISTRO SECUENCIAL DE EVENTOS Y DESPACHO (SOE LOG)</h2>
+      <h2>3. REGISTRO SECUENCIAL DE EVENTOS Y PRIORIDAD (CORRIDA DE ESC)</h2>
       <p class="subtexto">Bitácora de atención ordenada de mayor a menor severidad tras la extracción de la raíz del Max-Heap.</p>
       <table class="tabla-despacho">
         <thead>

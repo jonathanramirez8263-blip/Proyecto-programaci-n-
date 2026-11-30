@@ -1,29 +1,29 @@
 // 1. CONJUNTOS DE DATOS DEL SECTOR ENERGÉTICO (SUBESTACIÓN ELÉCTRICA)
 
 const ZONAS_SUBESTACION = [
-  { id: "barra",         nombre: "Barra 115 kV",            gifFalla: "img/barra_falla.gif",   gifOk: "img/barra_ok.gif" },
-  { id: "transformador", nombre: "Transformadores T1–T3",   gifFalla: "img/temp_falla.gif",    gifOk: "img/temp_ok.gif" },
+  { id: "barra",         nombre: "Barra(s) 115 kV",            gifFalla: "img/barra_falla.gif",   gifOk: "img/barra_ok.gif" },
+  { id: "transformador", nombre: "Transformadores T1 a T3",   gifFalla: "img/temp_falla.gif",    gifOk: "img/temp_ok.gif" },
   { id: "linea",         nombre: "Líneas y Alimentadores",  gifFalla: "img/linea_falla.gif",   gifOk: "img/linea_ok.gif" },
-  { id: "frecuencia",    nombre: "Bus Principal / Frec.",   gifFalla: "img/hz_falla.gif",      gifOk: "img/hz_ok.gif" },
-  { id: "medidor",       nombre: "Medidores y Capacitores", gifFalla: "img/medidor_falla.gif", gifOk: "img/medidor_ok.gif" }
+  { id: "frecuencia",    nombre: "Frecuencia",   gifFalla: "img/hz_falla.gif",      gifOk: "img/hz_ok.gif" },
+  { id: "medidor",       nombre: "Medidores", gifFalla: "img/medidor_falla.gif", gifOk: "img/medidor_ok.gif" }
 ];
 
 const EVENTOS_BASE = [
-  { id: "EV-01", evento: "Variación leve de factor de potencia", equipo: "Banco Cap. C2",    medicion: "FP = 0.91",       severidad: 28, icono: "img/medidor.png",       zona: "medidor" },
-  { id: "EV-02", evento: "Cortocircuito trifásico en barra",     equipo: "Barra 115 kV",     medicion: "Icc = 18.4 kA",   severidad: 98, icono: "img/cortocircuito.png", zona: "barra" },
-  { id: "EV-03", evento: "Distorsión armónica moderada",         equipo: "Alimentador A4",   medicion: "THD = 6.2%",      severidad: 45, icono: "img/frecuencia.png",    zona: "frecuencia" },
-  { id: "EV-04", evento: "Sobretemperatura crítica en aceite",   equipo: "Transformador T1", medicion: "T = 104 °C",      severidad: 92, icono: "img/transformador.png", zona: "transformador" },
-  { id: "EV-05", evento: "Sobrecarga en línea de distribución",  equipo: "Línea L3 (23 kV)", medicion: "118% carga nom.", severidad: 76, icono: "img/linea.png",         zona: "linea" },
-  { id: "EV-06", evento: "Subfrecuencia del sistema",            equipo: "Bus Principal",    medicion: "f = 59.1 Hz",     severidad: 89, icono: "img/frecuencia.png",    zona: "frecuencia" },
-  { id: "EV-07", evento: "Desbalance de tensión entre fases",    equipo: "Circuito C1",      medicion: "3.8% desbalance", severidad: 54, icono: "img/linea.png",         zona: "linea" },
-  { id: "EV-08", evento: "Pérdida de comunicación en medidor",   equipo: "Medidor M07",      medicion: "Sin señal 3 min", severidad: 15, icono: "img/medidor.png",       zona: "medidor" },
-  { id: "EV-09", evento: "Disparo de relevador diferencial",     equipo: "Transformador T2", medicion: "Protec. 87T",     severidad: 95, icono: "img/transformador.png", zona: "transformador" },
-  { id: "EV-10", evento: "Caída momentánea de voltaje (Sag)",    equipo: "Alimentador A2",   medicion: "0.84 p.u.",       severidad: 63, icono: "img/linea.png",         zona: "linea" },
-  { id: "EV-11", evento: "Falla monofásica a tierra",            equipo: "Línea L1 (115 kV)",medicion: "Icc = 9.2 kA",    severidad: 84, icono: "img/cortocircuito.png", zona: "barra" },
-  { id: "EV-12", evento: "Nivel bajo de aceite aislante",        equipo: "Transformador T3", medicion: "Nivel 68%",       severidad: 71, icono: "img/transformador.png", zona: "transformador" },
-  { id: "EV-13", evento: "Sobretensión transitoria por maniobra",equipo: "Bus Secundario",   medicion: "1.14 p.u.",       severidad: 80, icono: "img/cortocircuito.png", zona: "barra" },
-  { id: "EV-14", evento: "Desviación leve de frecuencia",        equipo: "Generador Aux.",   medicion: "f = 60.3 Hz",     severidad: 36, icono: "img/frecuencia.png",    zona: "frecuencia" },
-  { id: "EV-15", evento: "Mantenimiento preventivo programado",  equipo: "Seccionador S4",   medicion: "Aviso rutina",    severidad: 21, icono: "img/medidor.png",       zona: "medidor" }
+  { id: "Ev-01", evento: "Variación leve de factor de potencia", equipo: "Banco Cap. C2",    medicion: "F.P. = 0.91",       severidad: 28, icono: "img/medidor.png",       zona: "medidor" },
+  { id: "Ev-02", evento: "Cortocircuito trifásico en barra",     equipo: "Barra 115 kV",     medicion: "ICC = 18.4 kA",   severidad: 98, icono: "img/cortocircuito.png", zona: "barra" },
+  { id: "Ev-03", evento: "Distorsión armónica moderada",         equipo: "Alimentador A4",   medicion: "THD = 6.2%",      severidad: 45, icono: "img/frecuencia.png",    zona: "frecuencia" },
+  { id: "Ev-04", evento: "Sobretemperatura crítica en aceite",   equipo: "Transformador T1", medicion: "T = 104 °C",      severidad: 92, icono: "img/transformador.png", zona: "transformador" },
+  { id: "Ev-05", evento: "Sobrecarga en línea de distribución",  equipo: "Línea L3 (23 kV)", medicion: "118% carga nom.", severidad: 76, icono: "img/linea.png",         zona: "linea" },
+  { id: "Ev-06", evento: "Subfrecuencia del sistema",            equipo: "Bus Principal",    medicion: "f = 59.1 Hz",     severidad: 89, icono: "img/frecuencia.png",    zona: "frecuencia" },
+  { id: "Ev-07", evento: "Desbalance de tensión entre fases",    equipo: "Circuito C1",      medicion: "3.8% desbalance", severidad: 54, icono: "img/linea.png",         zona: "linea" },
+  { id: "Ev-08", evento: "Pérdida de comunicación en medidor",   equipo: "Medidor M07",      medicion: "Sin señal", severidad: 15, icono: "img/medidor.png",       zona: "medidor" },
+  { id: "Ev-09", evento: "Disparo de relevador diferencial",     equipo: "Transformador T2", medicion: "Protec. 87T",     severidad: 95, icono: "img/transformador.png", zona: "transformador" },
+  { id: "Ev-10", evento: "Caída momentánea de voltaje (Sag)",    equipo: "Alimentador A2",   medicion: "0.84 p.u.",       severidad: 63, icono: "img/linea.png",         zona: "linea" },
+  { id: "Ev-11", evento: "Falla monofásica a tierra",            equipo: "Línea L1 (115 kV)",medicion: "ICC = 9.2 kA",    severidad: 84, icono: "img/cortocircuito.png", zona: "barra" },
+  { id: "Ev-12", evento: "Nivel bajo de aceite aislante",        equipo: "Transformador T3", medicion: "Nivel 68%",       severidad: 71, icono: "img/transformador.png", zona: "transformador" },
+  { id: "Ev-13", evento: "Sobretensión transitoria por maniobra",equipo: "Bus Secundario",   medicion: "1.14 p.u.",       severidad: 80, icono: "img/cortocircuito.png", zona: "barra" },
+  { id: "Ev-14", evento: "Desviación leve de frecuencia",        equipo: "Generador Aux.",   medicion: "f = 60.3 Hz",     severidad: 36, icono: "img/frecuencia.png",    zona: "frecuencia" },
+  { id: "Ev-15", evento: "Mantenimiento preventivo programado",  equipo: "Seccionador S4",   medicion: "Aviso de rutina",    severidad: 21, icono: "img/medidor.png",       zona: "medidor" }
 ];
 
 // 2. VARIABLES DE ESTADO Y REFERENCIAS AL HTML

@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HMI SCADA - Subestación 115/23 kV | Despacho Heap Sort</title>
+  <title>Interfaz SCADA para Subestación 115/23 kV / Usando Heap Sort</title>
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
-  <!-- Encabezado con imagen de subestación -->
+  <!-- Encabezado con imagen del CUT -->
   <header class="encabezado">
     <div class="encabezado-izq">
       <img src="img/subestacion.png" alt="Subestación Eléctrica" class="logo-subestacion">
       <div>
-        <span class="tag-sistema">CONSOLA HMI-04 // RED INTELIGENTE</span>
-        <h1>SCADA: Despacho Prioritario de Alarmas (Heap Sort)</h1>
-        <p>Subestación Eléctrica 115/23 kV — Gestión en Tiempo Real de Colas de Prioridad</p>
+        <span class="tag-sistema">CONSOLA V3</span>
+        <h1>SCADA: Acomodo Prioritario de Alarmas (Heap Sort)</h1>
+        <p>Subestación Eléctrica 115/23 kV / Gestión en tiempo real de eventos por prioridad</p>
       </div>
     </div>
     <div class="telemetria-header">
-      <div class="estado-red"><span class="pulso-online"></span> TELEMETRÍA EN LÍNEA</div>
+      <div class="estado-red"><span class="pulso-online"></span>EN LÍNEA</div>
       <div class="datos-bus">BUS: 115.0 kV &nbsp;|&nbsp; FREC: 60.00 Hz &nbsp;|&nbsp; PROT: IEC-61850</div>
     </div>
   </header>
@@ -32,10 +32,10 @@
         <label for="selectEscenario">SIMULACIÓN DE FALLA:</label>
         <select id="selectEscenario">
           <option value="normal">Operación Normal (8 eventos)</option>
-          <option value="tormenta" selected>Tormenta / Falla en Cascada (10 eventos)</option>
-          <option value="estres">Emergencia / Estrés de Red (15 eventos)</option>
+          <option value="tormenta" selected>Falla Importsnte (10 eventos)</option>
+          <option value="estres">Emergencia!!! (15 eventos)</option>
         </select>
-        <button id="btnCargar" class="btn-secundario">Cargar Datos del Problema</button>
+        <button id="btnCargar" class="btn-secundario">Cargar Datos</button>
       </div>
 
       <div class="grupo-control">
@@ -54,19 +54,19 @@
     <!-- Panel de métricas en pantalla -->
     <section class="metricas">
       <div class="tarjeta-metrica">
-        <span class="etiqueta">COMPARACIONES [COMP_OPS]</span>
+        <span class="etiqueta">COMPARACIONES</span>
         <strong id="metComparaciones">0</strong>
       </div>
       <div class="tarjeta-metrica">
-        <span class="etiqueta">INTERCAMBIOS [HEAP_SWAPS]</span>
+        <span class="etiqueta">INTERCAMBIOS [SWAPS]</span>
         <strong id="metSwaps">0</strong>
       </div>
       <div class="tarjeta-metrica metrica-cian">
-        <span class="etiqueta">LATENCIA CPU [EXEC_TIME]</span>
+        <span class="etiqueta">Tiempo de ejecución</span>
         <strong id="metTiempo">0.00000 ms</strong>
       </div>
       <div class="tarjeta-metrica">
-        <span class="etiqueta">BUFFER DE ALARMAS [N]</span>
+        <span class="etiqueta">Numero de "Swaps"</span>
         <strong id="metEventos">0</strong>
       </div>
     </section>
@@ -75,31 +75,30 @@
     <section class="panel barra-estado">
       <div class="consola-log">
         <span class="prompt-scada">SYS&gt;</span>
-        <div id="mensajePaso">Presiona "Ejecutar Ordenamiento" para iniciar la simulación de Heap Sort.</div>
+        <div id="mensajePaso">Presiona "Ejecutar Ordenamiento" para iniciar la simulación del Heap Sort.</div>
       </div>
       <div class="leyenda">
         <span><i class="color-box normal"></i> En Cola</span>
         <span><i class="color-box comparando"></i> Evaluando</span>
         <span><i class="color-box intercambio"></i> Reestructurando (Swap)</span>
-        <span><i class="color-box ordenado"></i> Despachado</span>
+        <span><i class="color-box ordenado"></i> Listo!</span>
       </div>
     </section>
 
     <!-- =================================================================== -->
     <!-- INICIO: MAPA DE SUBESTACIÓN CON GIFS ANIMADOS (ANTES Y DESPUÉS)     -->
-    <!-- Si no te gusta, borra desde aquí hasta "FIN: MAPA DE SUBESTACIÓN".  -->
     <!-- =================================================================== -->
     <section class="panel" id="panelSubestacion">
       <div class="encabezado-subestacion">
         <div>
-          <h2>DIAGRAMA UNIFILAR DE SUBESTACIÓN — SENSORES Y PROTECCIONES</h2>
-          <p class="subtexto">Monitoreo de bahías en tiempo real. Cada equipo cambia automáticamente de estado de falla a operación normal al despacharse su alarma.</p>
+          <h2>DIAGRAMA UNIFILAR DE SUBESTACIÓN / SENSORES Y PROTECCIONES</h2>
+          <p class="subtexto">Monitoreo de bahías en tiempo real. Cada equipo cambia automáticamente de estado de falla a operación normal al analizar su alarma.</p>
         </div>
         <div class="leyenda-leds">
           <span><i class="led led-critico"></i> CRÍTICO (&ge;80)</span>
           <span><i class="led led-alerta"></i> ALERTA (50-79)</span>
           <span><i class="led led-leve"></i> LEVE (&lt;50)</span>
-          <span><i class="led led-ok"></i> NOMINAL / ATENDIDO</span>
+          <span><i class="led led-ok"></i>ATENDIDO</span>
         </div>
       </div>
       <div id="vistaSubestacion" class="mapa-subestacion"></div>
@@ -140,7 +139,7 @@
         </thead>
         <tbody id="tablaDespachoBody">
           <tr>
-            <td colspan="7" class="texto-vacio">[ESPERANDO EJECUCIÓN] — Sin eventos despachados en la bitácora.</td>
+            <td colspan="7" class="texto-vacio">(ESPERANDO EJECUCIÓN) / Sin eventos despachados en la bitácora.</td>
           </tr>
         </tbody>
       </table>
@@ -149,8 +148,9 @@
   </main>
 
   <footer class="pie">
-    <span>TERMINAL SCADA HMI-04 • SUBESTACIÓN ELÉCTRICA 115 kV</span>
-    <span>MÓDULO DE DESPACHO HEAP SORT • INGENIERÍA EN ENERGÍA — CUT</span>
+    <span>TERMINAL SCADA by me / SUBESTACIÓN ELÉCTRICA 115 kV</span>
+    <span>MÓDULO DE ATENCION HEAP SORT / INEL e ICO </span>
+    <span>si lees esto alguien no reviso bien el codigo unu </span>
   </footer>
 
   <script src="heapsort.js"></script>
